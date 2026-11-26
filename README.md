@@ -5,10 +5,13 @@ Claude Code sessions: how much of your usage limits is left, and what the
 session in front of you is running on.
 
 <p align="center">
-  <img src="docs/screenshots/claude-usage.png" width="295" alt="Sidebar card: current session 10% used, resets 23:00; current week 1% used, resets Dec 3, 20:00">
+  <img src="docs/screenshots/claude-usage.png" width="294" alt="Sidebar card: current session 8% used, resets 04:00; current week 3% used, resets Dec 3, 20:00">
 </p>
 <p align="center">
-  <img src="docs/screenshots/bottom-bar.png" width="985" alt="Bottom bar: This computer, branch main, 8 agents, and on the right Opus 5.5, high, a context bar at 8%, 82k / 1M, $0.58">
+  <img src="docs/screenshots/bottom-bar.png" width="1207" alt="Bottom bar: This computer, the branch, 11 agents, and on the right Opus 5.5, high, a context bar at 13%, 134k / 1M, $2.04">
+</p>
+<p align="center">
+  <img src="docs/screenshots/tab-bar.png" width="360" alt="Right end of the tab bar: the new-tab plus, Files, Changes, PRs, and a GitHub button">
 </p>
 
 ## Plugins

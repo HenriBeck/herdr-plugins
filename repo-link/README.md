@@ -10,6 +10,8 @@ name counts as GitLab, so self-hosted GitLab works too. With no remote, or a
 remote somewhere else, there's no button. Hover the button to see the
 repository's path.
 
+<img src="../docs/screenshots/tab-bar.png" width="360" alt="Right end of the tab bar: Files, Changes, PRs, and the GitHub button at the far right">
+
 It only needs `git`: no `gh`, `glab` or login. Each folder's remote is looked
 up again after a minute, so a changed remote shows up without a restart.
 

@@ -4,6 +4,8 @@ Herdr's tab bar (`tabs`) with a third side-panel button, **PRs**, after Files
 and Changes. It opens the [pull-requests](../pull-requests/) panel, and like
 the other two it toggles and is remembered per space.
 
+<img src="../docs/screenshots/tab-bar.png" width="360" alt="Right end of the tab bar: the new-tab plus, Files, Changes, PRs, and repo-link's GitHub button beside it">
+
 It's a modified copy of the mod Herdr ships (version 0.1.18), so it doesn't
 receive Herdr's later changes to the original. Herdr is licensed under the
 Apache License 2.0; a copy is in [LICENSE](LICENSE). The copy keeps its own
