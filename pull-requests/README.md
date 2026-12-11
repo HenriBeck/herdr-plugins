@@ -77,12 +77,17 @@ claude plugin install herdr-claude-prs@herdr-plugins
 
 # Add the panel to your layout's side panel (here main-usage, a clone of main: see ../claude-usage)
 jq '(.. | objects | select(.id == "panel-body") | .children) |= (map(select(.id != "pull-requests"))
-    + [{"id":"pull-requests","type":"block","content":{"mod":"pull-requests"}}])' \
+    + [{"id":"pull-requests","type":"block","content":{"mod":"pull-requests","props":{"bare":true}}}])' \
   ~/.config/herdr-app/layouts/main-usage.json > /tmp/l.json && mv /tmp/l.json ~/.config/herdr-app/layouts/main-usage.json
 ```
 
-The "PRs" button at the top comes from [tabs-prs](../tabs-prs/). Without it,
-open the panel with:
+`bare` works as it does for Herdr's Files and Changes panels: the panel drops its
+own border, corners and background so the layout's surface shows, with a
+shorter header and no line beneath it. Herdr 0.1.21's `main` gives Files and
+Changes `bare`. In a layout cloned from `main` before that, leave `props` out.
+
+The "PRs" button at the top comes from [sheet-tabs-prs](../sheet-tabs-prs/)
+([tabs-prs](../tabs-prs/) before Herdr 0.1.21). Without it, open the panel with:
 
 ```sh
 herdr-app do layout.select --stack panel-body --child pull-requests

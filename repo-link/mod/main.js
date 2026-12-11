@@ -3,7 +3,7 @@
 // comes from the folder's git remote (see repo.js).
 import { View, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, panes, focused, window, theme, exec, checking } from "herdr";
+import { spaces, panes, focused, window, theme, exec, checking, props } from "herdr";
 import { loadRepo } from "./repo.js";
 
 const POLL_MS = 1000;
@@ -56,17 +56,28 @@ export default class RepoLink extends View {
   // Herdr re-renders on focus changes, so switching panes switches the link.
   render() {
     const t = theme();
-    const root = h_flex().size_full().pr(10).items_center().justify_end().bg(t.chrome).border_b(1).border_color(t.border);
+    // `bare` (a layout prop) is for the sheet tab bar of Herdr 0.1.21's main:
+    // no background or line of its own, and the button sits in the row's bottom
+    // 35 px, level with Files and Changes, in their size.
+    const bare = props()?.bare === true;
+    const root = bare
+      ? h_flex().size_full().pr(12).items_end().justify_end()
+      : h_flex().size_full().pr(10).items_center().justify_end().bg(t.chrome).border_b(1).border_color(t.border);
     const where = location();
     const repo = where.cwd ? this.repos.get(keyFor(where))?.repo : null;
     if (!repo) return root;
-    return root.child(h_flex().id("repo-link").h(26).px(8).gap(5).flex_none().items_center().rounded(6)
-      .text_size(12).text_color(t.muted).cursor_pointer().hover((s) => s.bg(t.hover).text_color(t.foreground))
+    const button = h_flex().id("repo-link").flex_none().items_center().cursor_pointer()
+      .text_color(t.muted).hover((s) => s.bg(t.hover).text_color(t.foreground));
+    const sized = bare
+      ? button.h(28).px(9).gap(6).rounded(7).text_size(12.5)
+      : button.h(26).px(8).gap(5).rounded(6).text_size(12);
+    const link = sized
       .tooltip(`Open ${repo.path} on ${repo.host}`)
       // The tab bar's block drags the window: a press here is a click.
       .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
       .on_click((_e, cx) => cx.open_url(repo.url))
       .child(svg(`mods/repo-link/${repo.provider}.svg`).size(14))
-      .child(NAMES[repo.provider]));
+      .child(NAMES[repo.provider]);
+    return root.child(bare ? h_flex().h(35).flex_none().items_center().child(link) : link);
   }
 }

@@ -5,7 +5,7 @@
 // comes from gh / glab (see load.js); session PRs are matched in session.js.
 import { View, div, svg } from "gpui-kit";
 import { h_flex, v_flex, Scrollbar } from "gpui-base";
-import { spaces, panes, focused, agents, layout, window, theme, exec, checking, readTextFile, home } from "herdr";
+import { spaces, panes, focused, agents, layout, window, theme, exec, checking, readTextFile, home, props } from "herdr";
 import { loadPullRequests, repoRoot, remoteRepos, loadSessionPrs } from "./load.js";
 import { parseSessionFile, mergePrs } from "./session.js";
 import { pipelineLabel, approvalsLabel, ageLabel, refreshDue } from "./prs.js";
@@ -203,11 +203,16 @@ export default class PullRequests extends View {
     else if (!merged.prs.length) body = merged.notice ?? "No pull requests";
     else notice = merged.notice;
 
-    return v_flex().id("pull-requests").size_full().min_h(0).rounded(10).overflow_hidden().bg(t.background)
-      .border_1().border_color(t.border).text_color(t.foreground).text_size(13)
-      .child(h_flex().h(42).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border)
-        .child(div().flex_none().font_semibold().child("PRs"))
-        .when(Boolean(branch), (el) => el.child(div().min_w(0).truncate().text_size(12).text_color(t.dim).child(branch)))
+    // `bare` (a layout prop, like Files and Changes take): no border, corners or
+    // background of its own, so the layout's surface shows; a 32 pt header without a line.
+    const bare = props()?.bare === true;
+    return v_flex().id("pull-requests").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
+      .when(!bare, (el) => el.rounded(10).bg(t.background).border_1().border_color(t.border))
+      .child(h_flex().h(bare ? 32 : 42).flex_none().px(14).gap(8).items_center()
+        .when(bare, (el) => el.text_size(12.5))
+        .when(!bare, (el) => el.border_b(1).border_color(t.border))
+        .child((bare ? div().font_medium() : div().font_semibold()).flex_none().child("PRs"))
+        .when(Boolean(branch), (el) => el.child(div().min_w(0).truncate().text_size(bare ? 12.5 : 12).text_color(t.dim).child(branch)))
         .child(div().flex_1())
         .when(Boolean(cached), (el) => el.child(div().flex_none().text_size(11).text_color(t.dim).child(ageLabel(Date.now() - cached.at))))
         .child(div().id("pr-refresh").size(24).flex_none().flex().items_center().justify_center().rounded(6)
