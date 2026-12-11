@@ -1,5 +1,8 @@
 # workspace-status-lite
 
+> For layouts cloned from Herdr's `main` before 0.1.21. Since 0.1.21, `main`
+> has no bottom bar, so there is nothing for this mod to replace.
+
 Herdr's bottom bar (`workspace-status`) without the "⌘⇧P commands" shortcut
 hint on the right, which leaves room for [claude-context](../claude-context/).
 

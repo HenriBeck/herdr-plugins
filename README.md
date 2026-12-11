@@ -5,13 +5,10 @@ Claude Code sessions: how much of your usage limits is left, and what the
 session in front of you is running on.
 
 <p align="center">
-  <img src="docs/screenshots/claude-usage.png" width="294" alt="Sidebar card: current session 8% used, resets 04:00; current week 3% used, resets Dec 3, 20:00">
+  <img src="docs/screenshots/sidebar-cards.png" width="303" alt="Sidebar cards: current session 8% used, resets 11:50; current week 6% used, resets Dec 17, 20:00; then Opus 5.5, high, 23% used, 232k / 1M tokens, $8.43">
 </p>
 <p align="center">
-  <img src="docs/screenshots/bottom-bar.png" width="1207" alt="Bottom bar: This computer, the branch, 11 agents, and on the right Opus 5.5, high, a context bar at 13%, 134k / 1M, $2.04">
-</p>
-<p align="center">
-  <img src="docs/screenshots/tab-bar.png" width="360" alt="Right end of the tab bar: the new-tab plus, Files, Changes, PRs, and a GitHub button">
+  <img src="docs/screenshots/sheet-tab-bar.png" width="320" alt="Right end of the tab bar: Files, Changes, PRs and GitLab buttons">
 </p>
 
 ## Plugins
@@ -19,11 +16,16 @@ session in front of you is running on.
 | Plugin | Where | What it shows |
 |---|---|---|
 | [claude-usage](claude-usage/) | Left sidebar | How much of your Claude Code 5-hour and weekly limits is used, and when each resets |
-| [claude-context](claude-context/) | Bottom bar, right | The focused session's model, effort, context window fill and estimated cost |
-| [workspace-status-lite](workspace-status-lite/) | Bottom bar, left | Herdr's own bottom bar without the "⌘⇧P commands" hint, leaving room for claude-context |
+| [claude-context](claude-context/) | Left sidebar | The focused session's model, effort, context window fill and estimated cost |
 | [pull-requests](pull-requests/) | Side panel, right | The GitHub PRs or GitLab MRs of the focused pane's branch, with pipeline, approvals and state |
-| [tabs-prs](tabs-prs/) | Tab bar, right | Herdr's own tab bar with a "PRs" button next to Files and Changes that opens pull-requests |
+| [sheet-tabs-prs](sheet-tabs-prs/) | Tab bar, right | Herdr's own tab bar with a "PRs" button next to Files and Changes that opens pull-requests |
 | [repo-link](repo-link/) | Tab bar, far right | A GitHub or GitLab button that opens the focused pane's repository in the browser |
+
+Herdr 0.1.21 redesigned its `main` layout: a new tab bar, and no bottom bar.
+Two plugins are for layouts cloned from `main` before that, and the layout
+below doesn't use them: [tabs-prs](tabs-prs/), the PRs button for the old tab
+bar, and [workspace-status-lite](workspace-status-lite/), the old bottom bar
+without the "⌘⇧P commands" hint. claude-context also still fits a bottom bar.
 
 claude-usage and claude-context each come in two parts: a Claude Code plugin
 that saves the figures under `~/.cache` after every turn, and a Herdr mod that
@@ -61,48 +63,28 @@ Sessions that were already open pick them up after a restart or
 ```sh
 ./claude-usage/install.sh
 ./claude-context/install.sh
-./workspace-status-lite/install.sh
 ./pull-requests/install.sh
-./tabs-prs/install.sh
+./sheet-tabs-prs/install.sh
 ./repo-link/install.sh
 ```
 
-**3. A layout that shows them.** Clone Herdr's `main` layout as `main-usage`,
-then add the usage card above the sidebar footer, swap in the lite bottom bar,
-put claude-context beside it, add the PRs panel and its button, and put
-repo-link beside the tab bar:
+**3. A layout that shows them.** [main-usage.jq](main-usage.jq) builds a
+`main-usage` layout from Herdr's own `main`: the usage and context cards above
+the sidebar footer, the PRs button and panel, and repo-link beside the tab bar.
+Everything else stays as in `main`.
 
 ```sh
-herdr-app do layout.clone '{"name":"main","as":"main-usage"}'
-layout=~/.config/herdr-app/layouts/main-usage.json
-
-jq '(.. | objects | select(.id == "sidebar") | .children) |= [ .[] | if .id == "sidebar-footer"
-    then ({"id":"claude-usage","type":"block","size":{"px":132},"content":{"mod":"claude-usage"}}, .) else . end ]' \
-  "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
-
-jq '(.. | objects | select(.id == "status") | .content.mod) = "workspace-status-lite"' \
-  "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
-
-jq '(.. | objects | select(.id == "work") | .children) |= [ .[] | if .id == "status"
-    then {"id":"status-row","type":"row","size":{"px":28},"children":[(.size = {"weight":1}),
-      {"id":"claude-context","type":"block","size":{"px":360},"content":{"mod":"claude-context"}}]}
-    else . end ]' \
-  "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
-
-jq '(.. | objects | select(.id == "panel-body") | .children) |= (map(select(.id != "pull-requests"))
-    + [{"id":"pull-requests","type":"block","content":{"mod":"pull-requests"}}])
-  | (.. | objects | select(.id == "tabs") | .content.mod) = "tabs-prs"' \
-  "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
-
-jq '(.. | objects | select(.id == "work") | .children) |= [ .[] | if .id == "tabs"
-    then {"id":"tabs-row","type":"row","size":{"px":42},"children":[(.size = {"weight":1}),
-      {"id":"repo-link","type":"block","size":{"px":88},"window_drag":true,"content":{"mod":"repo-link"}}]}
-    else . end ]' \
-  "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
+jq --arg version "$(herdr-app --version | cut -d' ' -f2)" -f main-usage.jq \
+  ~/.config/herdr-app/layouts/main.json > /tmp/main-usage.json \
+  && mv /tmp/main-usage.json ~/.config/herdr-app/layouts/main-usage.json
+herdr-app do layout.switch '{"name":"main-usage"}'
 ```
 
-`layout.clone` switches to the new layout. `main-usage` is a clone, so it doesn't receive Herdr's future changes to
-`main`. `ctrl-shift-l` switches layouts.
+`main-usage` is your own layout, so Herdr doesn't update it when it changes
+`main`. To pick up those changes, run the same command again: it rebuilds
+`main-usage` from the new `main`. Your sizes are kept; the side panel may
+start closed. `ctrl-shift-l` switches layouts. If Herdr shows `main` again after a
+restart or an update, switch back with it.
 
 ## Development
 

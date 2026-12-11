@@ -1,5 +1,8 @@
 # tabs-prs
 
+> For layouts cloned from Herdr's `main` before 0.1.21. Since 0.1.21, `main`
+> uses a new tab bar (`sheet-tabs`): use [sheet-tabs-prs](../sheet-tabs-prs/) there.
+
 Herdr's tab bar (`tabs`) with a third side-panel button, **PRs**, after Files
 and Changes. It opens the [pull-requests](../pull-requests/) panel, and like
 the other two it toggles and is remembered per space.

@@ -4,7 +4,7 @@ A card in the Herdr desktop app's left sidebar showing how much of your Claude
 Code **5-hour** (session) and **weekly** limits is used, and when each resets,
 worded like Claude Code's `/usage`.
 
-<img src="../docs/screenshots/claude-usage.png" width="294" alt="Sidebar card: current session 8% used, resets 04:00; current week 3% used, resets Dec 3, 20:00">
+<img src="../docs/screenshots/claude-usage.png" width="303" alt="Sidebar card: current session 8% used, resets 11:50; current week 6% used, resets Dec 17, 20:00">
 
 Bars turn orange from 75% used and red from 90%. With the sidebar collapsed it
 shows the two percentages; hover them for the details.
