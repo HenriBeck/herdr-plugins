@@ -44,7 +44,8 @@ PRs.
 
 ```sh
 layout=~/.config/herdr-app/layouts/main-usage.json
-jq '(.. | objects | select(.id == "tabs-row") | .children) |= map(select(.id != "open-in-zed"))' \
+jq '(.. | objects | select(.id == "tabs-row") | .children) |= map(select(.id != "open-in-zed"))
+    | (.. | objects | select(.id == "tabs") | .content) |= (del(.props.flush_right) | if .props == {} then del(.props) else . end)' \
   "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
 rm -r ~/.config/herdr-app/mods/open-in-zed
 ```

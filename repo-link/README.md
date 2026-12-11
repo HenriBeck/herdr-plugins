@@ -39,7 +39,8 @@ same size. In a layout cloned from `main` before 0.1.21, leave `props` out.
 ```sh
 layout=~/.config/herdr-app/layouts/main-usage.json
 jq '(.. | objects | select(.id == "work") | .children) |= [ .[] | if .id == "tabs-row"
-    then (.size as $row | .children[] | select(.id == "tabs") | .size = $row) else . end ]' \
+    then (.size as $row | .children[] | select(.id == "tabs") | .size = $row
+      | .content |= (del(.props.flush_right) | if .props == {} then del(.props) else . end)) else . end ]' \
   "$layout" > /tmp/l.json && mv /tmp/l.json "$layout"
 rm -r ~/.config/herdr-app/mods/repo-link
 ```
