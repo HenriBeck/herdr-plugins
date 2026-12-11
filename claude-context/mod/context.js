@@ -56,3 +56,14 @@ export function formatModel(model) {
 export function formatCost(usd) {
   return usd === null ? "" : `$${usd.toFixed(2)}`;
 }
+
+/** The hover text for a parsed context ({state: "ok"}): model and effort, exact
+ *  token counts, and the cost when there is one. One fact per line. */
+export function formatTip(c) {
+  const used = c.tokens === null ? "no tokens yet" : `${c.tokens.toLocaleString("en-US")} tokens`;
+  return [
+    c.effort ? `${c.model}, ${c.effort} effort` : c.model,
+    `Context: ${used} of ${c.window.toLocaleString("en-US")} (${c.percent}%)`,
+    c.costUsd === null ? null : `Cost: ${formatCost(c.costUsd)} (estimate)`,
+  ].filter(Boolean).join("\n");
+}

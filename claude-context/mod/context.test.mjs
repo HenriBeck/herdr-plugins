@@ -1,7 +1,7 @@
 // Run: node --test claude-context/mod/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseContext, formatTokens, formatCost, formatModel } from "./context.js";
+import { parseContext, formatTokens, formatCost, formatModel, formatTip } from "./context.js";
 
 const file = (over = {}) =>
   JSON.stringify({
@@ -79,4 +79,14 @@ test("formatCost", () => {
   assert.equal(formatCost(0), "$0.00");
   assert.equal(formatCost(1.234), "$1.23");
   assert.equal(formatCost(12.5), "$12.50");
+});
+
+test("formatTip: model and effort, exact tokens, cost", () => {
+  assert.equal(formatTip(parseContext(file())),
+    "Opus 5.5, high effort\nContext: 84,000 tokens of 200,000 (42%)\nCost: $1.23 (estimate)");
+});
+
+test("formatTip: no effort, no tokens yet, no cost", () => {
+  const c = parseContext(file({ effort: null, context: { tokens: null, window: 1000000, percent: null }, cost_usd: null }));
+  assert.equal(formatTip(c), "Opus 5.5\nContext: no tokens yet of 1,000,000 (0%)");
 });
