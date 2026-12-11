@@ -15,6 +15,10 @@ original. Herdr is licensed under the Apache License 2.0; a copy is in
 had open, so after switching to it every space starts once with the side
 panel closed.
 
+A `flush_right: true` prop in the layout drops the tab bar's right padding,
+for a block placed just right of it: [open-in-zed](../open-in-zed/) uses it so
+its button sits as close to PRs as PRs to Changes.
+
 For a layout cloned from `main` before Herdr 0.1.21, which uses the older
 `tabs` mod, see [tabs-prs](../tabs-prs/).
 

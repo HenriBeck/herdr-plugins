@@ -19,6 +19,7 @@ session in front of you is running on.
 | [claude-context](claude-context/) | Left sidebar | The focused session's model, effort, context window fill and estimated cost |
 | [pull-requests](pull-requests/) | Side panel, right | The GitHub PRs or GitLab MRs of the focused pane's branch, with pipeline, approvals and state |
 | [sheet-tabs-prs](sheet-tabs-prs/) | Tab bar, right | Herdr's own tab bar with a "PRs" button next to Files and Changes that opens pull-requests |
+| [open-in-zed](open-in-zed/) | Tab bar, right | A Zed button that opens the focused pane's checkout in Zed; in a git worktree, the worktree itself |
 | [repo-link](repo-link/) | Tab bar, far right | A GitHub or GitLab button that opens the focused pane's repository in the browser |
 
 Herdr 0.1.21 redesigned its `main` layout: a new tab bar, and no bottom bar.
@@ -65,12 +66,14 @@ Sessions that were already open pick them up after a restart or
 ./claude-context/install.sh
 ./pull-requests/install.sh
 ./sheet-tabs-prs/install.sh
+./open-in-zed/install.sh
 ./repo-link/install.sh
 ```
 
 **3. A layout that shows them.** [main-usage.jq](main-usage.jq) builds a
 `main-usage` layout from Herdr's own `main`: the usage and context cards above
-the sidebar footer, the PRs button and panel, and repo-link beside the tab bar.
+the sidebar footer, the PRs button and panel, and open-in-zed and repo-link
+beside the tab bar.
 Everything else stays as in `main`.
 
 ```sh
@@ -96,7 +99,7 @@ symlink. Claude Code plugin edits are picked up by `/reload-plugins`.
 claude plugin test claude-usage/claude-code-mod
 claude plugin test claude-context/claude-code-mod
 claude plugin test pull-requests/claude-code-mod
-node --test claude-usage/mod/ claude-context/mod/ pull-requests/mod/ repo-link/mod/
+node --test claude-usage/mod/ claude-context/mod/ pull-requests/mod/ repo-link/mod/ open-in-zed/mod/
 ```
 
 Screenshots come from `herdr-app shot`, cropped to the mod.

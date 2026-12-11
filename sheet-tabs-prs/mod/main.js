@@ -2,7 +2,8 @@
 // third side-panel button, "PRs", for the pull-requests mod. Cloned from Herdr's
 // shipped `sheet-tabs` mod (version 0.1.21) with `mod.clone`, licensed under the
 // Apache License 2.0 (see ../LICENSE). Change: a PRs panel button after Changes,
-// always enabled, and counted in the room the panel buttons take.
+// always enabled, and counted in the room the panel buttons take; and the
+// `flush_right` prop, for blocks beside it.
 import { View, div, svg, image, PathBuilder, Background } from "gpui-kit";
 import { Button, h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, checking, run, openOverlay, closeOverlay, props, theme, window, shared, setShared, layout, settings } from "herdr";
@@ -252,7 +253,9 @@ export default class Tabs extends View {
     const restore = sidebar?.hidden ? 28 : 0;
     const compact = rowWidth - Math.max(11, lightsPadding) - 12 - captions - restore - 28 < 90;
     const left = Math.max(compact ? 4 : 11, lightsPadding);
-    const right = compact ? 4 : 12;
+    // `flush_right` (a layout prop): another block (open-in-zed, repo-link) sits
+    // just right of this one and keeps its own gap, so no padding here.
+    const right = props()?.flush_right === true ? 0 : compact ? 4 : 12;
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 28;
     // Keep room for the active tab before giving any of it to the panels.
